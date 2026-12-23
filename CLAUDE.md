@@ -31,6 +31,7 @@ GitHub Pages로 배포된다(`hoseong911/xmas` → `https://hoseong911.github.io
 | `xmas-core.js` | Firebase 연결, 설정, 서버 시각, 밤하늘 눈 내리기 |
 | `ornaments.js` | 오너먼트 그림 10종(기본은 수채화 그림 `img/ornaments-paint.webp`, `?art=svg`면 벡터) |
 | `tree-layout.js` | 트리에 거는 자리 계산 (테스트: `test/xmas.test.mjs`) |
+| `teacher-order.js` | 선생님 고르기 순서. 교장, 교감(담당 칸으로 구분)이 맨 위, 나머지는 가나다순. 어드민의 ↑↓ 순서는 어드민 목록에만 먹는다 |
 | `xmas.css` | 네 화면 공통 스타일 |
 | `demo-data.js` | 미리보기용 가짜 데이터(`?demo=160`) |
 | `_preview.html` | PC/패드/폰 동시 미리보기 |

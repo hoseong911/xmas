@@ -122,12 +122,13 @@
   </main>
 
 <script type="module">
-import { collection, getDocs, query, orderBy }
+import { collection, getDocs }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { db, C_TEACHERS, XMAS_FN_URL, loadConfig, openAtLabel, esc, nl2br, studentIdLabel, fmtDateTime, mountSnow }
   from "./xmas-core.js";
 import { ornamentSVG } from "./ornaments.js";
 import { icon } from "./shared/icons.js";
+import { sortTeachers } from "./teacher-order.js";
 
 const $ = s => document.querySelector(s);
 
@@ -149,15 +150,9 @@ function show(id) {
 // ── 이름 고르기 ───────────────────────────────────────────────
 (async function loadTeachers() {
   try {
-    const snap = await getDocs(query(collection(db, C_TEACHERS), orderBy('order')));
-    teachers = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.name);
-  } catch {
-    try {
-      const snap = await getDocs(collection(db, C_TEACHERS));
-      teachers = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.name)
-        .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ko'));
-    } catch { teachers = []; }
-  }
+    const snap = await getDocs(collection(db, C_TEACHERS));
+    teachers = sortTeachers(snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.name));
+  } catch { teachers = []; }
   renderTeachers();
 })();
 

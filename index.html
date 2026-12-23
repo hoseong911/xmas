@@ -257,6 +257,7 @@ import { TREE, starPath, treeArtSVG, placeAll, clampSpot, nudgeFree, autoSpot,
          ORN_W, ornWidthFor, ornHeight, TREE_CAP }
   from "./tree-layout.js";
 import { icon } from "./shared/icons.js";
+import { sortTeachers } from "./teacher-order.js";
 import { containsBadWord, meaningfulLen } from "./shared/profanity.js";
 import { demoCount, demoOrnaments, demoTeachers, mountDemoBadge } from "./demo-data.js";
 
@@ -408,18 +409,11 @@ $('#go1').addEventListener('click', async () => {
 
 // ── 2단계: 선생님 고르기 ──────────────────────────────────────
 async function loadTeachers() {
-  if (DEMO) { teachers = demoTeachers(); renderTeachers(); return; }
+  if (DEMO) { teachers = sortTeachers(demoTeachers()); renderTeachers(); return; }
   try {
-    const snap = await getDocs(query(collection(db, C_TEACHERS), orderBy('order')));
-    teachers = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.name);
-  } catch {
-    // order 필드가 없는 문서가 섞여 있어도 목록은 떠야 한다
-    try {
-      const snap = await getDocs(collection(db, C_TEACHERS));
-      teachers = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.name)
-        .sort((a, b) => String(a.name).localeCompare(String(b.name), 'ko'));
-    } catch { teachers = []; }
-  }
+    const snap = await getDocs(collection(db, C_TEACHERS));
+    teachers = sortTeachers(snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.name));
+  } catch { teachers = []; }
   renderTeachers();
 }
 

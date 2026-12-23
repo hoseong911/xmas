@@ -442,3 +442,13 @@ test('편지 하한: 학생 화면이 그 셈법을 쓴다', () => {
   const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(src.includes('meaningfulLen(v) >= min'), 'index.html이 meaningfulLen으로 재야 한다');
 });
+
+test('sortTeachers: 교장, 교감이 맨 위고 나머지는 가나다순이다', async () => {
+  const { sortTeachers } = await import('../teacher-order.js');
+  const list = [
+    { name: '최은희', subject: '교무실무' }, { name: '이정원', subject: '교감선생님' },
+    { name: '강지앙', subject: '역사' }, { name: '황미희', subject: '교장선생님' },
+    { name: '나수선' },
+  ];
+  assert.deepEqual(sortTeachers(list).map(t => t.name), ['황미희', '이정원', '강지앙', '나수선', '최은희']);
+});
